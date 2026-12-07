@@ -5,6 +5,7 @@ import { Mousepad } from "../computer/Mousepad";
 import { PcTower } from "../computer/PcTower";
 import { Cables } from "../decor/Cables";
 import { HeadphoneStand } from "../decor/HeadphoneStand";
+import { Mug } from "../decor/Mug";
 import { Plant } from "../decor/Plant";
 import { Chair } from "../furniture/Chair";
 import { Desk } from "../furniture/Desk";
@@ -45,6 +46,9 @@ export function GamingSetup() {
       </Selectable>
       <Selectable object="mouse">
         <Mouse position={[1.05, DESK_SURFACE_Y + 0.05, -2.08]} />
+      </Selectable>
+      <Selectable object="mug">
+        <Mug position={[1.55, DESK_SURFACE_Y, -2.72]} />
       </Selectable>
       {showChair && (
         <Selectable object="chair">

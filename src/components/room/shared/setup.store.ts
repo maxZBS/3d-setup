@@ -1,10 +1,18 @@
 import { create } from "zustand";
-import { DEFAULT_SETUP } from "./setup.constant";
+import { createJSONStorage, persist } from "zustand/middleware";
+import {
+  DEFAULT_SETUP,
+  LIGHT_MODE_SETTINGS,
+  PRESET_SETUPS,
+} from "./setup.constant";
 import type {
+  LightMode,
   PanelTab,
   SelectableObject,
-  SetupValues
+  SetupPreset,
+  SetupValues,
 } from "./setup.type";
+import { getSetupValues } from "./setup.util";
 
 interface SetupStore extends SetupValues {
   activeTab: PanelTab;
@@ -14,39 +22,68 @@ interface SetupStore extends SetupValues {
     value: SetupValues[Key]
   ) => void;
   setActiveTab: (tab: PanelTab) => void;
+  setLightMode: (mode: LightMode) => void;
+  applyPreset: (preset: SetupPreset) => void;
+  replaceSetup: (setup: SetupValues) => void;
+  resetSetup: () => void;
   selectObject: (object: SelectableObject) => void;
   clearSelection: () => void;
 }
 
 const OBJECT_TABS: Record<SelectableObject, PanelTab> = {
-  desk: "style",
-  chair: "style",
-  monitor: "display",
-  pc: "style",
-  keyboard: "display",
-  mouse: "display",
-  mousepad: "lighting",
-  plant: "extras",
-  headphones: "extras",
-  cables: "extras"
+  desk: "setup",
+  chair: "setup",
+  monitor: "setup",
+  pc: "setup",
+  keyboard: "setup",
+  mouse: "setup",
+  mousepad: "setup",
+  mug: "setup",
+  plant: "setup",
+  headphones: "setup",
+  cables: "setup"
 };
 
-export const useSetupStore = create<SetupStore>()((set) => {
-  return {
-    ...DEFAULT_SETUP,
-    activeTab: "style",
-    selectedObject: null,
-    setValue: (key, value) => {
-      set({ [key]: value });
+export const useSetupStore = create<SetupStore>()(
+  persist(
+    (set) => {
+      return {
+        ...DEFAULT_SETUP,
+        activeTab: "setup",
+        selectedObject: null,
+        setValue: (key, value) => {
+          set({ [key]: value });
+        },
+        setActiveTab: (activeTab) => {
+          set({ activeTab });
+        },
+        setLightMode: (lightMode) => {
+          set({ lightMode, ...LIGHT_MODE_SETTINGS[lightMode] });
+        },
+        applyPreset: (preset) => {
+          set(PRESET_SETUPS[preset]);
+        },
+        replaceSetup: (setup) => {
+          set({ ...setup, selectedObject: null });
+        },
+        resetSetup: () => {
+          set({ ...DEFAULT_SETUP, selectedObject: null });
+        },
+        selectObject: (selectedObject) => {
+          set({ selectedObject, activeTab: OBJECT_TABS[selectedObject] });
+        },
+        clearSelection: () => {
+          set({ selectedObject: null });
+        }
+      };
     },
-    setActiveTab: (activeTab) => {
-      set({ activeTab });
-    },
-    selectObject: (selectedObject) => {
-      set({ selectedObject, activeTab: OBJECT_TABS[selectedObject] });
-    },
-    clearSelection: () => {
-      set({ selectedObject: null });
+    {
+      name: "playroom-setup",
+      skipHydration: true,
+      storage: createJSONStorage(() => localStorage),
+      partialize: (state) => {
+        return getSetupValues(state);
+      }
     }
-  };
-});
+  )
+);

@@ -4,10 +4,9 @@ import { useSetupStore } from "../shared/setup.store";
 import type { PanelTab } from "../shared/setup.type";
 
 const TABS: Array<{ id: PanelTab; label: string }> = [
-  { id: "style", label: "Style" },
-  { id: "display", label: "Display" },
-  { id: "lighting", label: "Lighting" },
-  { id: "extras", label: "Extras" }
+  { id: "setup", label: "Setup" },
+  { id: "ambience", label: "Ambience" },
+  { id: "presets", label: "Presets" }
 ];
 
 export function ConfigTabs() {
@@ -33,9 +32,7 @@ export function ConfigTabs() {
     }
     event.preventDefault();
     setActiveTab(TABS[nextIndex].id);
-    const buttons = event.currentTarget.parentElement?.querySelectorAll(
-      "[data-config-tab]",
-    );
+    const buttons = event.currentTarget.parentElement?.querySelectorAll("[data-config-tab]");
     const nextButton = buttons?.[nextIndex];
     if (nextButton instanceof HTMLButtonElement) {
       nextButton.focus();
@@ -43,29 +40,21 @@ export function ConfigTabs() {
   };
 
   return (
-    <div
-      aria-label="Configurator sections"
-      className="flex items-center justify-between border-b border-white/10"
-      role="tablist"
-    >
+    <div aria-label="Configurator sections" className="flex items-center gap-5 border-b border-white/5" role="tablist">
       {TABS.map((tab, index) => {
         return (
           <button
             aria-controls={`panel-${tab.id}`}
             aria-selected={activeTab === tab.id}
             className={cn(
-              "-mb-px min-h-11 border-b border-transparent px-0 text-xs font-medium text-white/40 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-lavender",
+              "-mb-px min-h-11 border-b border-transparent px-0 text-sm text-white/40 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-lavender",
               activeTab === tab.id && "border-lavender text-lavender",
             )}
             data-config-tab
             id={`tab-${tab.id}`}
             key={tab.id}
-            onClick={() => {
-              setActiveTab(tab.id);
-            }}
-            onKeyDown={(event) => {
-              onKeyDown(event, index);
-            }}
+            onClick={() => { setActiveTab(tab.id); }}
+            onKeyDown={(event) => { onKeyDown(event, index); }}
             role="tab"
             tabIndex={activeTab === tab.id ? 0 : -1}
             type="button"

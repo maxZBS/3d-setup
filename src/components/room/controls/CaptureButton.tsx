@@ -1,3 +1,6 @@
+import { Camera } from "lucide-react";
+import { IconButton } from "./IconButton";
+
 export function CaptureButton() {
   const capture = () => {
     const canvas = document.querySelector<HTMLCanvasElement>(
@@ -13,12 +16,10 @@ export function CaptureButton() {
   };
 
   return (
-    <button
-      className="pointer-events-auto min-h-11 rounded-full border border-white/15 bg-canvas/35 px-5 text-xs font-medium text-white backdrop-blur-md transition-colors duration-200 hover:border-lavender/60 hover:text-lavender focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-lavender"
-      onClick={capture}
-      type="button"
-    >
-      Capture setup
-    </button>
+    <span className="pointer-events-auto">
+      <IconButton label="Capture screenshot" onClick={capture}>
+        <Camera aria-hidden="true" size={17} />
+      </IconButton>
+    </span>
   );
 }

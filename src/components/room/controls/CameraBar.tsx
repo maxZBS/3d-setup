@@ -1,13 +1,18 @@
-import { cn } from "../shared/cn.util";
+import { Box, Focus, LayoutGrid, Orbit, Scan } from "lucide-react";
 import { useSetupStore } from "../shared/setup.store";
 import type { CameraView } from "../shared/setup.type";
+import { IconButton } from "./IconButton";
 
-const VIEWS: Array<{ id: CameraView; label: string }> = [
-  { id: "perspective", label: "Perspective" },
-  { id: "front", label: "Front" },
-  { id: "top", label: "Top" },
-  { id: "detail", label: "Detail" }
-];
+const VIEWS = [
+  { id: "perspective", label: "Perspective view", icon: Box },
+  { id: "front", label: "Front view", icon: Scan },
+  { id: "top", label: "Top view", icon: LayoutGrid },
+  { id: "detail", label: "Detail view", icon: Focus }
+] satisfies Array<{
+  id: CameraView;
+  label: string;
+  icon: typeof Box;
+}>;
 
 export function CameraBar() {
   const view = useSetupStore((state) => {
@@ -21,52 +26,36 @@ export function CameraBar() {
   });
 
   return (
-    <div className="pointer-events-auto absolute inset-x-2 bottom-1/2 z-10 mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/10 bg-canvas/45 px-3 py-2 backdrop-blur-xl sm:inset-x-auto sm:bottom-4 sm:left-4 sm:mb-0 sm:rounded-full">
-      <div aria-label="Camera view" className="flex items-center gap-1">
-        {VIEWS.map((cameraView) => {
-          return (
-            <button
-              aria-pressed={view === cameraView.id}
-              className={cn(
-                "min-h-11 border-b border-transparent px-2 text-xs font-medium uppercase tracking-wider text-white/45 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-lavender sm:px-3",
-                view === cameraView.id && "border-lavender text-lavender",
-              )}
-              key={cameraView.id}
-              onClick={() => {
-                setValue("cameraView", cameraView.id);
-              }}
-              type="button"
-            >
-              {cameraView.label}
-            </button>
-          );
-        })}
-      </div>
-      <button
-        aria-checked={autoOrbit}
-        className="flex min-h-11 items-center gap-2 px-2 text-xs font-medium uppercase tracking-wider text-white/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-lavender"
-        onClick={() => {
-          setValue("autoOrbit", !autoOrbit);
-        }}
-        role="switch"
-        type="button"
-      >
-        Auto orbit
-        <span
-          aria-hidden="true"
-          className={cn(
-            "relative h-4 w-7 rounded-full bg-white/15 transition-colors",
-            autoOrbit && "bg-lavender/70",
-          )}
+    <div className="pointer-events-auto absolute bottom-1/2 left-1/2 z-10 mb-3 -translate-x-1/2 rounded-full border border-white/5 bg-canvas/35 p-1 backdrop-blur-xl sm:bottom-4 sm:mb-0">
+      <div className="flex items-center">
+        <div aria-label="Camera views" className="flex items-center">
+          {VIEWS.map((cameraView) => {
+            const Icon = cameraView.icon;
+            return (
+              <IconButton
+                active={view === cameraView.id}
+                key={cameraView.id}
+                label={cameraView.label}
+                onClick={() => {
+                  setValue("cameraView", cameraView.id);
+                }}
+              >
+                <Icon aria-hidden="true" size={15} />
+              </IconButton>
+            );
+          })}
+        </div>
+        <span aria-hidden="true" className="h-4 w-px bg-white/5" />
+        <IconButton
+          active={autoOrbit}
+          label="Auto orbit"
+          onClick={() => {
+            setValue("autoOrbit", !autoOrbit);
+          }}
         >
-          <span
-            className={cn(
-              "absolute left-0.5 top-0.5 h-3 w-3 rounded-full bg-white transition-transform motion-reduce:transition-none",
-              autoOrbit && "translate-x-3",
-            )}
-          />
-        </span>
-      </button>
+          <Orbit aria-hidden="true" size={15} />
+        </IconButton>
+      </div>
     </div>
   );
 }

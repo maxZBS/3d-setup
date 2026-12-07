@@ -1,7 +1,8 @@
 import { RoundedBox } from "@react-three/drei";
 import type { CanvasTexture } from "three";
+import { RgbMaterial } from "../shared/RgbMaterial";
+import { RgbPointLight } from "../shared/RgbPointLight";
 import type { Vector3Tuple } from "../shared/scene.type";
-import { useSetupStore } from "../shared/setup.store";
 
 interface Props {
   position: Vector3Tuple;
@@ -16,13 +17,6 @@ export function MonitorUnit({
   wallpaper,
   width,
 }: Props) {
-  const accent = useSetupStore((state) => {
-    return state.rgbAccentColor;
-  });
-  const brightness = useSetupStore((state) => {
-    return state.rgbBrightness;
-  });
-
   return (
     <group position={position} rotation={rotation}>
       <RoundedBox
@@ -31,7 +25,7 @@ export function MonitorUnit({
         position={[0, 0.04, 0]}
         radius={0.035}
         receiveShadow
-        smoothness={4}
+        smoothness={5}
       >
         <meshStandardMaterial color="#202127" metalness={0.5} />
       </RoundedBox>
@@ -41,7 +35,7 @@ export function MonitorUnit({
         position={[0, 0.4, 0]}
         radius={0.04}
         receiveShadow
-        smoothness={4}
+        smoothness={5}
       >
         <meshStandardMaterial color="#202127" metalness={0.5} />
       </RoundedBox>
@@ -51,9 +45,9 @@ export function MonitorUnit({
         position={[0, 1.05, 0]}
         radius={0.07}
         receiveShadow
-        smoothness={4}
+        smoothness={6}
       >
-        <meshStandardMaterial color="#15161b" roughness={0.35} />
+        <meshStandardMaterial color="#15161b" roughness={0.28} />
       </RoundedBox>
       <mesh castShadow position={[0, 1.05, 0.085]} receiveShadow>
         <planeGeometry args={[width - 0.16, 1.43]} />
@@ -67,13 +61,13 @@ export function MonitorUnit({
         receiveShadow
         smoothness={4}
       >
-        <meshStandardMaterial
-          color={accent}
-          emissive={accent}
-          emissiveIntensity={brightness * 1.35}
-          toneMapped={false}
-        />
+        <RgbMaterial intensity={0.85} />
       </RoundedBox>
+      <RgbPointLight
+        distance={3.5}
+        intensity={2.4}
+        position={[0, 1.05, -0.45]}
+      />
     </group>
   );
 }

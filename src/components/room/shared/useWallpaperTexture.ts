@@ -10,10 +10,16 @@ export function useWallpaperTexture(): CanvasTexture | null {
   const [texture, setTexture] = useState<CanvasTexture | null>(null);
 
   useEffect(() => {
-    const nextTexture = createWallpaperTexture(accent);
-    setTexture(nextTexture);
+    let currentTexture = createWallpaperTexture(accent);
+    setTexture(currentTexture);
+    const interval = window.setInterval(() => {
+      currentTexture.dispose();
+      currentTexture = createWallpaperTexture(accent);
+      setTexture(currentTexture);
+    }, 30000);
     return () => {
-      nextTexture.dispose();
+      window.clearInterval(interval);
+      currentTexture.dispose();
     };
   }, [accent]);
 

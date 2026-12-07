@@ -28,6 +28,14 @@ body {
     linear-gradient(180deg, rgb(9 11 20 / 48%) 0%, transparent 28%);
 }
 
+.studio-panel {
+  font-size: 13px;
+}
+
+.studio-panel button {
+  font-size: 13px;
+}
+
 .studio-slider {
   height: 44px;
   appearance: none;

@@ -13,72 +13,66 @@ export function createWallpaperTexture(accent: string): CanvasTexture {
     throw new Error("Could not create the monitor wallpaper");
   }
 
-  const background = context.createLinearGradient(0, 0, WIDTH, HEIGHT);
-  background.addColorStop(0, "#090b18");
-  background.addColorStop(0.55, "#17132d");
-  background.addColorStop(1, accent);
-  context.fillStyle = background;
+  const sky = context.createLinearGradient(0, 0, 0, HEIGHT);
+  sky.addColorStop(0, "#302542");
+  sky.addColorStop(0.48, "#b86670");
+  sky.addColorStop(1, "#efb47f");
+  context.fillStyle = sky;
   context.fillRect(0, 0, WIDTH, HEIGHT);
 
-  const glow = context.createRadialGradient(790, 180, 10, 790, 180, 260);
-  glow.addColorStop(0, accent);
-  glow.addColorStop(1, "#111222");
-  context.globalAlpha = 0.65;
-  context.fillStyle = glow;
-  context.fillRect(450, 0, 670, 440);
+  const sunset = context.createRadialGradient(800, 205, 8, 800, 205, 180);
+  sunset.addColorStop(0, "#ffe2b0");
+  sunset.addColorStop(0.35, accent);
+  sunset.addColorStop(1, "#b86670");
+  context.globalAlpha = 0.85;
+  context.fillStyle = sunset;
+  context.beginPath();
+  context.arc(800, 205, 180, 0, Math.PI * 2);
+  context.fill();
   context.globalAlpha = 1;
 
-  context.fillStyle = "#f4e9ff";
-  for (let starIndex = 0; starIndex < 70; starIndex += 1) {
-    const horizontal = (starIndex * 157) % WIDTH;
-    const vertical = (starIndex * 83) % 290;
-    const size = starIndex % 5 === 0 ? 2 : 1;
-    context.fillRect(horizontal, vertical, size, size);
-  }
-
-  context.fillStyle = "#17182b";
+  context.fillStyle = "#3a2c45";
   context.beginPath();
-  context.moveTo(0, 360);
-  context.lineTo(170, 190);
-  context.lineTo(310, 330);
-  context.lineTo(480, 150);
-  context.lineTo(690, 360);
-  context.lineTo(860, 220);
-  context.lineTo(1120, 390);
+  context.moveTo(0, 365);
+  context.lineTo(180, 245);
+  context.lineTo(350, 355);
+  context.lineTo(540, 215);
+  context.lineTo(760, 370);
+  context.lineTo(950, 265);
+  context.lineTo(1120, 345);
   context.lineTo(1120, 480);
   context.lineTo(0, 480);
   context.closePath();
   context.fill();
 
-  context.fillStyle = "#0b0d18";
+  context.fillStyle = "#1b1b2b";
   context.beginPath();
-  context.moveTo(0, 410);
-  context.lineTo(250, 280);
-  context.lineTo(430, 420);
-  context.lineTo(700, 290);
-  context.lineTo(930, 420);
-  context.lineTo(1120, 340);
+  context.moveTo(0, 420);
+  context.lineTo(230, 315);
+  context.lineTo(470, 430);
+  context.lineTo(720, 325);
+  context.lineTo(920, 420);
+  context.lineTo(1120, 350);
   context.lineTo(1120, 480);
   context.lineTo(0, 480);
   context.closePath();
   context.fill();
 
-  context.strokeStyle = accent;
-  context.lineWidth = 1;
-  context.globalAlpha = 0.25;
-  for (let lineIndex = 0; lineIndex < 15; lineIndex += 1) {
-    const vertical = 350 + lineIndex * 12;
-    context.beginPath();
-    context.moveTo(0, vertical);
-    context.lineTo(WIDTH, vertical);
-    context.stroke();
-  }
-  for (let lineIndex = 0; lineIndex < 20; lineIndex += 1) {
-    context.beginPath();
-    context.moveTo(WIDTH / 2, 345);
-    context.lineTo(lineIndex * 70 - 50, HEIGHT);
-    context.stroke();
-  }
+  const now = new Date();
+  const time = now.toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+  const date = now.toLocaleDateString([], {
+    month: "short",
+    day: "2-digit"
+  });
+  context.fillStyle = "#fff7ee";
+  context.font = "500 68px Manrope, sans-serif";
+  context.fillText(time, 64, 112);
+  context.globalAlpha = 0.75;
+  context.font = "500 20px Manrope, sans-serif";
+  context.fillText(date.toUpperCase(), 69, 148);
   context.globalAlpha = 1;
 
   const texture = new CanvasTexture(canvas);

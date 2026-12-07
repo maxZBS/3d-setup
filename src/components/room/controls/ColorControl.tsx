@@ -1,3 +1,4 @@
+import { Plus } from "lucide-react";
 import { useId } from "react";
 import { cn } from "../shared/cn.util";
 import { COLOR_SWATCHES } from "../shared/setup.constant";
@@ -11,15 +12,15 @@ interface Props {
 export function ColorControl({ label, value, onChange }: Props) {
   const inputId = useId();
   const colors = COLOR_SWATCHES.includes(value)
-    ? COLOR_SWATCHES
-    : [value, ...COLOR_SWATCHES.slice(0, 7)];
+    ? COLOR_SWATCHES.slice(0, 4)
+    : [value, ...COLOR_SWATCHES.slice(0, 3)];
 
   return (
-    <fieldset className="space-y-3">
+    <fieldset className="space-y-2">
       <legend className="text-xs font-medium uppercase tracking-widest text-white/50">
         {label}
       </legend>
-      <div className="grid grid-cols-4 gap-1">
+      <div className="grid grid-cols-5">
         {colors.map((color) => {
           const selected = value.toLowerCase() === color.toLowerCase();
           return (
@@ -35,7 +36,7 @@ export function ColorControl({ label, value, onChange }: Props) {
             >
               <span
                 className={cn(
-                  "h-7 w-7 rounded-full border border-white/15 transition-transform duration-200 hover:scale-110 motion-reduce:transition-none",
+                  "h-6 w-6 rounded-full border border-white/15 transition-transform duration-200 hover:scale-110 motion-reduce:transition-none",
                   selected &&
                     "ring-1 ring-lavender ring-offset-4 ring-offset-canvas",
                 )}
@@ -44,22 +45,24 @@ export function ColorControl({ label, value, onChange }: Props) {
             </button>
           );
         })}
+        <label
+          className="grid h-11 w-11 cursor-pointer place-items-center rounded-full text-white/40 transition-colors focus-within:ring-1 focus-within:ring-lavender hover:text-lavender"
+          htmlFor={inputId}
+          title="Custom color"
+        >
+          <Plus aria-hidden="true" size={15} />
+          <input
+            aria-label={`${label}: custom color`}
+            className="sr-only"
+            id={inputId}
+            onChange={(event) => {
+              onChange(event.target.value);
+            }}
+            type="color"
+            value={value}
+          />
+        </label>
       </div>
-      <label
-        className="flex min-h-11 cursor-pointer items-center justify-between border-b border-white/10 text-xs uppercase tracking-wider text-white/45 transition-colors hover:text-white"
-        htmlFor={inputId}
-      >
-        Custom color
-        <input
-          className="h-8 w-10 cursor-pointer rounded-full border-0 bg-transparent p-0"
-          id={inputId}
-          onChange={(event) => {
-            onChange(event.target.value);
-          }}
-          type="color"
-          value={value}
-        />
-      </label>
     </fieldset>
   );
 }

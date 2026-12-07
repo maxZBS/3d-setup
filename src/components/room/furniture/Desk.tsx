@@ -1,4 +1,6 @@
 import { RoundedBox } from "@react-three/drei";
+import { RgbMaterial } from "../shared/RgbMaterial";
+import { RgbPointLight } from "../shared/RgbPointLight";
 import type { Vector3Tuple } from "../shared/scene.type";
 import { useSetupStore } from "../shared/setup.store";
 import type { DeskMaterial } from "../shared/setup.type";
@@ -24,8 +26,8 @@ const MATERIAL_STYLES: Record<
   DeskMaterial,
   { metalness: number; roughness: number }
 > = {
-  matte: { metalness: 0.05, roughness: 0.85 },
-  glossy: { metalness: 0.45, roughness: 0.12 },
+  matte: { metalness: 0.12, roughness: 0.62 },
+  glossy: { metalness: 0.45, roughness: 0.14 },
   wood: { metalness: 0, roughness: 0.72 }
 };
 
@@ -46,9 +48,9 @@ export function Desk({ position }: Props) {
         args={[6.4, 0.16, 2.2]}
         castShadow
         position={[0, 2.05, 0]}
-        radius={0.07}
+        radius={0.075}
         receiveShadow
-        smoothness={4}
+        smoothness={6}
       >
         <meshStandardMaterial
           color={color}
@@ -64,9 +66,9 @@ export function Desk({ position }: Props) {
             castShadow
             key={leg.id}
             position={leg.position}
-            radius={0.04}
+            radius={0.055}
             receiveShadow
-            smoothness={4}
+            smoothness={6}
           >
             <meshStandardMaterial
               color={color}
@@ -80,9 +82,9 @@ export function Desk({ position }: Props) {
         args={[5.8, 0.1, 0.1]}
         castShadow
         position={[0, 1.45, -0.82]}
-        radius={0.03}
+        radius={0.045}
         receiveShadow
-        smoothness={4}
+        smoothness={5}
       >
         <meshStandardMaterial
           color={color}
@@ -90,6 +92,17 @@ export function Desk({ position }: Props) {
           roughness={style.roughness}
         />
       </RoundedBox>
+      <RoundedBox
+        args={[5.5, 0.025, 0.04]}
+        castShadow
+        position={[0, 1.95, 0.98]}
+        radius={0.01}
+        receiveShadow
+        smoothness={4}
+      >
+        <RgbMaterial intensity={1.15} />
+      </RoundedBox>
+      <RgbPointLight distance={4} intensity={2} position={[0, 1.8, 0.9]} />
     </group>
   );
 }
