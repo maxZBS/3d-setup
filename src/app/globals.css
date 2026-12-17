@@ -4,6 +4,29 @@
   --background: #191b28;
   --foreground: #f5f3fa;
   --accent: #c8b6ef;
+  --cinema-background: #080e1c;
+  --cinema-panel: #101a2b;
+  --cinema-elevated: #18253a;
+  --cinema-line: #26344b;
+  --cinema-text: #e8eef8;
+  --cinema-muted: #8291a8;
+  --cinema-accent: #4b8dff;
+  --cinema-accent-hover: #3578ed;
+  --cinema-success: #4adead;
+  --cinema-danger: #fb7185;
+  --cinema-seat-booked: #202b3c;
+  --fleet-background: #0a0a0b;
+  --fleet-panel: #151517;
+  --fleet-elevated: #202023;
+  --fleet-line: rgb(255 255 255 / 6%);
+  --fleet-text: #f1f1f2;
+  --fleet-muted: #8a8a8f;
+  --fleet-accent: #ecf5a4;
+  --fleet-accent-hover: #e2ec96;
+  --fleet-critical: #d89090;
+  --fleet-high: #d3ad72;
+  --fleet-normal: #a9b47c;
+  --fleet-low: #82a0bd;
 }
 
 @theme inline {
@@ -11,6 +34,29 @@
   --color-foreground: var(--foreground);
   --color-canvas: var(--background);
   --color-lavender: var(--accent);
+  --color-cinema-background: var(--cinema-background);
+  --color-cinema-panel: var(--cinema-panel);
+  --color-cinema-elevated: var(--cinema-elevated);
+  --color-cinema-line: var(--cinema-line);
+  --color-cinema-text: var(--cinema-text);
+  --color-cinema-muted: var(--cinema-muted);
+  --color-cinema-accent: var(--cinema-accent);
+  --color-cinema-accent-hover: var(--cinema-accent-hover);
+  --color-cinema-success: var(--cinema-success);
+  --color-cinema-danger: var(--cinema-danger);
+  --color-cinema-seat-booked: var(--cinema-seat-booked);
+  --color-fleet-background: var(--fleet-background);
+  --color-fleet-panel: var(--fleet-panel);
+  --color-fleet-elevated: var(--fleet-elevated);
+  --color-fleet-line: var(--fleet-line);
+  --color-fleet-text: var(--fleet-text);
+  --color-fleet-muted: var(--fleet-muted);
+  --color-fleet-accent: var(--fleet-accent);
+  --color-fleet-accent-hover: var(--fleet-accent-hover);
+  --color-fleet-critical: var(--fleet-critical);
+  --color-fleet-high: var(--fleet-high);
+  --color-fleet-normal: var(--fleet-normal);
+  --color-fleet-low: var(--fleet-low);
   --font-sans: var(--font-manrope);
   --font-editorial: Georgia, "Times New Roman", serif;
 }
@@ -26,6 +72,41 @@ body {
     linear-gradient(90deg, rgb(9 11 20 / 78%) 0%, transparent 48%),
     linear-gradient(0deg, rgb(9 11 20 / 72%) 0%, transparent 36%),
     linear-gradient(180deg, rgb(9 11 20 / 48%) 0%, transparent 28%);
+}
+
+.cinema-screen {
+  height: 4rem;
+  border-top: 3px solid var(--cinema-accent);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: radial-gradient(
+    ellipse at top,
+    rgb(75 141 255 / 20%),
+    transparent 68%
+  );
+  box-shadow:
+    0 -10px 30px rgb(75 141 255 / 16%),
+    inset 0 10px 24px rgb(75 141 255 / 8%);
+}
+
+.bg-cinema-panel select option {
+  background: var(--cinema-panel);
+  color: var(--cinema-text);
+}
+
+.fleet-card {
+  border: 1px solid var(--fleet-line);
+  border-radius: 20px;
+  background: var(--fleet-panel);
+}
+
+.fleet-scene {
+  height: 100%;
+  min-height: 0;
+}
+
+.fleet-package-list {
+  scrollbar-color: var(--fleet-elevated) transparent;
+  scrollbar-width: thin;
 }
 
 .studio-panel {

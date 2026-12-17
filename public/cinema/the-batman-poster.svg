@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="960" viewBox="0 0 640 960">
+  <defs>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#160d14"/>
+      <stop offset=".6" stop-color="#59151c"/>
+      <stop offset="1" stop-color="#0c0c12"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#ec4b3e" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#ec4b3e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="960" fill="url(#red)"/>
+  <ellipse cx="320" cy="340" rx="300" ry="310" fill="url(#light)"/>
+  <g fill="#0b0c12" opacity=".9">
+    <path d="M0 440h92v250H0zM105 360h76v330h-76zM195 470h110v220H195zM345 410h96v280h-96zM455 300h72v390h-72zM540 455h100v235H540z"/>
+  </g>
+  <path d="M195 668l38-230 41-86 15-142 31 85 32-85 14 142 42 86 37 230z" fill="#08090e"/>
+  <path d="M282 365l38 24 39-24-12 60-27 18-28-18z" fill="#57151a"/>
+  <path d="M260 496l60 38 61-38-22 62-39 25-40-25z" fill="#9a2728" opacity=".75"/>
+  <text x="320" y="795" text-anchor="middle" fill="#eee5df" font-family="Arial,sans-serif" font-size="58" letter-spacing="4">THE BATMAN</text>
+  <text x="320" y="852" text-anchor="middle" fill="#d87b73" font-family="Arial,sans-serif" font-size="14" letter-spacing="5">UNMASK THE TRUTH</text>
+</svg>
